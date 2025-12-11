@@ -12,16 +12,26 @@ facts_list = [
     "Социальные сети имеют как позитивные, так и негативные стороны, и мы должны быть более осознанными в использовании этих платформ"
 ]
 
+passwordsimvol = "123456789qwertyuiopasdfghjklzxcvbnmQWERTYUIOPASDFGHJKLZXCVBNM!@#$%^&*()"
+
 app = Flask(__name__)
 
 @app.route('/random_fact')
 def index():
     return f'<p>{random.choice(facts_list)}</p>'
 
+@app.route('/random_password')
+def passwordfunc():
+    password = ''
+    for i in range(12):
+        password += random.choice(passwordsimvol)
+    return f'<p>{password}</p>'
+
 @app.route("/")
 def home():
-    return '<a href="/random_fact">Получить случайный факт</a>'
-
-
+    return '''
+        <a href="/random_fact">Получить случайный факт</a><br>
+        <a href="/random_password">Получить случайный пароль</a>
+    '''
 
 app.run(debug=True)
